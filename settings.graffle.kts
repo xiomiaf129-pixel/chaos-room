@@ -861,3 +861,24 @@
             btnMute.centerX(), btnMute.centerY() + btnMute.width() * 0.18f, textPaint)
     }
 }
+name: Build APK
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: android-actions/setup-android@v3
+      - uses: gradle/actions/setup-gradle@v3
+        with:
+          gradle-version: '8.2'
+      - name: Build Debug APK
+        run: gradle assembleDebug
+      - uses: actions/upload-artifact@v4
+        with:
+          name: chaos-room-apk
+          path: app/build/outputs/apk/debug/app-debug.apk
